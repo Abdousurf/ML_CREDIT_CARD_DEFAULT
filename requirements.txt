@@ -1,0 +1,43 @@
+# ---- Cœur scientifique / ML ----
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+xgboost>=2.0
+joblib>=1.3
+# Airflow patche le pickle via dill ; le modèle entraîné en conteneur référence
+# donc dill. Présent ici pour que tous les consommateurs (Streamlit, API) le chargent.
+dill>=0.3
+
+# ---- Acquisition des données ----
+ucimlrepo>=0.0.7
+openpyxl>=3.1
+xlrd>=2.0.1
+
+# ---- Configuration ----
+pyyaml>=6.0
+
+# ---- Suivi & versionning des modèles (MLflow) ----
+mlflow>=2.12
+
+# ---- Validation des données (Great Expectations) ----
+great-expectations>=1.0
+
+# Note : l'orchestration Airflow tourne en conteneur Docker (pas de support Windows
+# natif) ; sa version est figée dans le service Airflow du docker-compose.yml.
+
+# ---- Visualisation ----
+matplotlib>=3.7
+seaborn>=0.12
+plotly>=5.18
+
+# ---- Tableau de bord ----
+streamlit>=1.30
+
+# ---- API ----
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.5
+
+# ---- Tests ----
+pytest>=8.0
+httpx>=0.27

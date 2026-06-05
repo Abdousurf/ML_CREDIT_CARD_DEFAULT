@@ -1,0 +1,23 @@
+{
+  "metrique_selection": "cv_roc_auc_moyenne",
+  "meilleur_modele": "foret_aleatoire",
+  "meilleure_cv_roc_auc": 0.7853,
+  "candidats": {
+    "baseline_dummy": {
+      "cv_roc_auc_moyenne": 0.498,
+      "cv_roc_auc_ecart_type": 0.0049
+    },
+    "regression_logistique": {
+      "cv_roc_auc_moyenne": 0.7601,
+      "cv_roc_auc_ecart_type": 0.0069
+    },
+    "foret_aleatoire": {
+      "cv_roc_auc_moyenne": 0.7853,
+      "cv_roc_auc_ecart_type": 0.0046
+    },
+    "xgboost": {
+      "cv_roc_auc_moyenne": 0.7809,
+      "cv_roc_auc_ecart_type": 0.0076
+    }
+  }
+}

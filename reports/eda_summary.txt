@@ -1,0 +1,29 @@
+=== Défaut de carte de crédit — Résumé de l'EDA ===
+Forme : (30000, 25)
+Valeurs manquantes (total) : 0
+Lignes dupliquées : 0
+
+Équilibre de la cible (default_payment_next_month) :
+  0 (aucun défaut) : 0.7788
+  1 (défaut)       : 0.2212
+
+Effectifs SEX : {1: 11888, 2: 18112}
+Effectifs EDUCATION : {0: 14, 1: 10585, 2: 14030, 3: 4917, 4: 123, 5: 280, 6: 51}
+Effectifs MARRIAGE : {0: 54, 1: 13659, 2: 15964, 3: 323}
+
+Taux de défaut par SEX : {1: 0.242, 2: 0.208}
+Taux de défaut par EDUCATION : {0: 0.0, 1: 0.192, 2: 0.237, 3: 0.252, 4: 0.057, 5: 0.064, 6: 0.157}
+Taux de défaut par MARRIAGE : {0: 0.093, 1: 0.235, 2: 0.209, 3: 0.26}
+Taux de défaut par PAY_0 : {-2: 0.132, -1: 0.168, 0: 0.128, 1: 0.339, 2: 0.691, 3: 0.758, 4: 0.684, 5: 0.5, 6: 0.545, 7: 0.778, 8: 0.579}
+
+Top 10 des variables corrélées à la cible :
+PAY_0        0.325
+PAY_2        0.264
+PAY_3        0.235
+PAY_4        0.217
+PAY_5        0.204
+PAY_6        0.187
+LIMIT_BAL   -0.154
+PAY_AMT1    -0.073
+PAY_AMT2    -0.059
+PAY_AMT4    -0.057

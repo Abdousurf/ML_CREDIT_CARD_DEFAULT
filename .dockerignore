@@ -1,0 +1,17 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.github/
+.pytest_cache/
+.ipynb_checkpoints/
+notebooks/
+docs/
+dist/
+*.log
+logs/*.log
+.streamlit/
+data/raw/*.csv
+data/processed/*.csv
+predictions.csv

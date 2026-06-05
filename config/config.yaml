@@ -1,0 +1,61 @@
+# =============================================================================
+# Configuration générale du projet — Prédiction de défaut de carte de crédit
+# =============================================================================
+# Ce fichier centralise les paramètres « métier » et techniques du projet.
+# Les chemins sont relatifs à la racine du dépôt.
+
+projet:
+  nom: "Prédiction de défaut de paiement par carte de crédit"
+  version: "1.0.0"
+  description: >
+    Pipeline de machine learning de bout en bout qui prédit si un client
+    fera défaut sur son prochain paiement mensuel, à partir du jeu de
+    données UCI « Default of Credit Card Clients » (30 000 clients).
+
+# ---- Jeu de données ----------------------------------------------------------
+donnees:
+  uci_dataset_id: 350
+  cible: "default_payment_next_month"
+  colonne_id: "ID"
+  test_size: 0.20
+  random_state: 42
+
+  # Groupes de colonnes (après standardisation des noms)
+  colonnes_paiement: ["PAY_0", "PAY_2", "PAY_3", "PAY_4", "PAY_5", "PAY_6"]
+  colonnes_facture: ["BILL_AMT1", "BILL_AMT2", "BILL_AMT3", "BILL_AMT4", "BILL_AMT5", "BILL_AMT6"]
+  colonnes_montant_paye: ["PAY_AMT1", "PAY_AMT2", "PAY_AMT3", "PAY_AMT4", "PAY_AMT5", "PAY_AMT6"]
+  colonnes_categorielles: ["SEX", "EDUCATION", "MARRIAGE"]
+  colonnes_numeriques_base: ["LIMIT_BAL", "AGE"]
+
+# ---- Chemins (relatifs à la racine du projet) -------------------------------
+chemins:
+  donnees_brutes: "data/raw/credit_card_default.csv"
+  donnees_train: "data/processed/train.csv"
+  donnees_test: "data/processed/test.csv"
+  modele: "models/best_model.joblib"
+  metriques: "reports/metrics.json"
+  resultats_cv: "reports/cv_results.json"
+  figures: "reports/figures"
+
+# ---- Suivi & versionning des modèles (MLflow) -------------------------------
+mlflow:
+  # Backend SQLite (requis par le Model Registry). Relatif à la racine du projet.
+  uri_suivi: "sqlite:///mlflow.db"
+  experience: "defaut_carte_credit"
+  # Nom sous lequel le meilleur modèle est enregistré dans le Model Registry.
+  modele_enregistre: "defaut_credit_meilleur_modele"
+
+# ---- Validation des données (Great Expectations) ----------------------------
+validation:
+  # Bornes de cohérence métier appliquées aux données brutes à l'ingestion.
+  age_min: 18
+  age_max: 120
+  limite_credit_min: 0
+  # Valeurs autorisées pour la cible binaire.
+  valeurs_cible: [0, 1]
+
+# ---- Journalisation ----------------------------------------------------------
+logs:
+  niveau: "INFO"
+  dossier: "logs"
+  fichier: "credit_default.log"

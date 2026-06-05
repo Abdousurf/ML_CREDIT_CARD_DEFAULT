@@ -1,0 +1,19 @@
+{
+  "test_roc_auc": 0.7768,
+  "test_pr_auc": 0.5558,
+  "seuil_operationnel": 0.594,
+  "f1_au_seuil": 0.5446,
+  "precision_defaut": 0.5444,
+  "rappel_defaut": 0.5448,
+  "exactitude": 0.7985,
+  "matrice_confusion": [
+    [
+      4068,
+      605
+    ],
+    [
+      604,
+      723
+    ]
+  ]
+}

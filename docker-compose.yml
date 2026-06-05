@@ -1,0 +1,56 @@
+# =============================================================================
+# Orchestration locale : API FastAPI + tableau de bord Streamlit + Airflow
+# =============================================================================
+services:
+
+  api:
+    build: .
+    container_name: credit-default-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+
+  dashboard:
+    build: .
+    container_name: credit-default-dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      # Registry MLflow partagé (sous ./reports, monté) : la page « Versions des
+      # modèles » lit les versions produites par les tâches Airflow.
+      MLFLOW_TRACKING_URI: "sqlite:////app/reports/mlflow.db"
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./data:/app/data
+    command: >
+      streamlit run app/Presentation_du_projet.py
+      --server.port 8501
+      --server.address 0.0.0.0
+      --server.headless true
+
+  # ---- Orchestration Airflow (dev : exécuteur séquentiel, métadonnées SQLite) ----
+  airflow:
+    build:
+      context: .
+      dockerfile: docker/airflow.Dockerfile
+    container_name: credit-default-airflow
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # Registry MLflow écrit sous le dossier reports monté → persisté & partagé.
+      MLFLOW_TRACKING_URI: "sqlite:////opt/airflow/project/reports/mlflow.db"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/project/src
+      - ./config:/opt/airflow/project/config
+      - ./data:/opt/airflow/project/data
+      - ./models:/opt/airflow/project/models
+      - ./reports:/opt/airflow/project/reports
+      - ./logs:/opt/airflow/project/logs
+    command: standalone

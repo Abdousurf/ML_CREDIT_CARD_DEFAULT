@@ -1,0 +1,50 @@
+# Environnements virtuels
+venv/
+.venv/
+env/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Données (volumineuses / reproductibles)
+data/raw/*.csv
+data/processed/*.csv
+data/external/*
+
+# Modèles et artefacts
+models/*.joblib
+dist/
+
+# Suivi MLflow (base SQLite + artefacts)
+mlflow.db
+mlruns/
+mlartifacts/
+
+# Sorties d'inférence
+predictions.csv
+
+# Journaux
+logs/*.log
+
+# Fichiers de planification (working memory, non versionnés)
+task_plan.md
+progress.md
+findings.md
+.planning/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Secrets Streamlit
+.streamlit/secrets.toml
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
